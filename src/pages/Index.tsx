@@ -51,7 +51,7 @@ const Index = () => {
         <div className="text-center max-w-4xl mx-auto">
           <div className="flex items-center justify-center space-x-4 mb-8">
             <Satellite className="h-16 w-16 glow-primary" />
-            <h1 className="text-6xl font-bold hud-text glow-primary">IOTA-6</h1>
+            <h1 className="text-6xl font-bold hud-text glow-primary">IOTA-5</h1>
           </div>
           
           <h2 className="text-3xl font-semibold hud-text mb-6">

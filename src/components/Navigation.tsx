@@ -45,7 +45,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
             <Satellite className="h-8 w-8 glow-primary" />
-            <span className="text-xl font-bold hud-text glow-primary">IOTA-6</span>
+            <span className="text-xl font-bold hud-text glow-primary">IOTA-5</span>
           </Link>
           
           <div className="flex items-center space-x-2">

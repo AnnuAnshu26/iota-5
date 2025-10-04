@@ -1,4 +1,4 @@
-// IOTA-6 Mission Type Definitions
+// IOTA-5 Mission Type Definitions
 
 export interface Detection {
   id: string;

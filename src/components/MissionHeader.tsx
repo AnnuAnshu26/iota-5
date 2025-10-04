@@ -15,7 +15,7 @@ export const MissionHeader = () => {
           <div className="flex items-center space-x-4">
             <Satellite className="h-8 w-8 glow-primary" />
             <div>
-              <h1 className="text-2xl font-bold hud-text glow-primary">IOTA-6 MISSION CONTROL</h1>
+              <h1 className="text-2xl font-bold hud-text glow-primary">IOTA-5 MISSION CONTROL</h1>
               <p className="text-sm text-muted-foreground">Orbital Debris Detection & Capture System</p>
             </div>
           </div>

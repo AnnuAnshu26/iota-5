@@ -28,7 +28,7 @@ const initialState: MissionState = {
       id: '1',
       timestamp: Date.now(),
       type: 'INFO',
-      message: 'IOTA-6 Mission Control System Online',
+      message: 'IOTA-5 Mission Control System Online',
     },
   ],
   score: 0,

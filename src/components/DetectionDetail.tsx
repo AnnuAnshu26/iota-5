@@ -12,7 +12,7 @@ import Debris2 from '@/assets/debris2.png';
 import Debris3 from '@/assets/debris3.png';
 import Debris4 from '@/assets/debris4.png';
 
-// Put them in an array
+// Array of debris images
 const debrisImages = [Debris1, Debris2, Debris3, Debris4];
 
 interface DetectionDetailProps {
@@ -31,9 +31,19 @@ export const DetectionDetail = ({ detection }: DetectionDetailProps) => {
     (detection.risk === 'HIGH' ? 15 : detection.risk === 'MEDIUM' ? 5 : 0)
   );
 
-  // Separate random picks for preview and button
-  const previewDebris = detection.imageURL || debrisImages[Math.floor(Math.random() * debrisImages.length)];
-  const buttonDebris = debrisImages[Math.floor(Math.random() * debrisImages.length)];
+  // Hash function to map ID to an index
+  const hashStringToIndex = (str: string, max: number) => {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash << 5) - hash + str.charCodeAt(i);
+      hash |= 0; // Convert to 32bit integer
+    }
+    return Math.abs(hash) % max;
+  };
+
+  const imageIndex = hashStringToIndex(detection.id, debrisImages.length);
+  const previewDebris = debrisImages[imageIndex];
+  const buttonDebris = debrisImages[imageIndex];
 
   return (
     <div className="bg-gray-900 text-white p-4 rounded-xl shadow-lg space-y-2">
