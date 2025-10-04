@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { MissionHeader } from '@/components/MissionHeader';
 import { OrbitalMap } from '@/components/OrbitalMap';
 import { TelemetryPanel } from '@/components/TelemetryPanel';
 import { MissionControls } from '@/components/MissionControls';
@@ -16,7 +15,7 @@ const Cockpit = () => {
   // Initialize socket connection
   useSocket();
 
-  // Debris detection simulation - only when mission is active
+  // Debris detection simulation when mission is active
   useEffect(() => {
     const { isActive, addDetection, addLog } = useMissionStore.getState();
     
@@ -65,7 +64,6 @@ const Cockpit = () => {
 
   return (
     <div className="min-h-screen bg-gradient-space">
-      <MissionHeader />
       
       <div className="container mx-auto px-6 py-6">
         <div className="grid grid-cols-12 gap-6 h-[calc(100vh-120px)]">

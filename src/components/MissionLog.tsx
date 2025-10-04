@@ -34,14 +34,13 @@ export const MissionLog = () => {
   const { logs, clearLogs } = useMissionStore();
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString('en-US', { 
+  const formatTime = (timestamp: number) =>
+    new Date(timestamp).toLocaleTimeString('en-US', { 
       hour12: false,
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit'
     });
-  };
 
   // Auto-scroll to latest log
   useEffect(() => {

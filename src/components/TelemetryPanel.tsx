@@ -32,7 +32,12 @@ export const TelemetryPanel = () => {
       label: 'Energy',
       value: `${telemetry.energy.toFixed(0)}%`,
       icon: Gauge,
-      color: telemetry.energy > 80 ? 'text-success' : telemetry.energy > 50 ? 'text-warning' : 'text-danger',
+      color:
+        telemetry.energy > 80
+          ? 'text-success'
+          : telemetry.energy > 50
+          ? 'text-warning'
+          : 'text-danger',
     },
   ];
 
@@ -40,11 +45,9 @@ export const TelemetryPanel = () => {
     <Card className="p-4 bg-card/80 backdrop-blur-sm border-border shadow-glow-primary">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold hud-text glow-primary">TELEMETRY</h3>
-        <span className="text-sm text-muted-foreground">
-          {formatTime(telemetry.timestamp)}
-        </span>
+        <span className="text-sm text-muted-foreground">{formatTime(telemetry.timestamp)}</span>
       </div>
-      
+
       <div className="grid grid-cols-2 gap-4">
         {telemetryItems.map((item) => {
           const Icon = item.icon;
@@ -54,9 +57,7 @@ export const TelemetryPanel = () => {
                 <Icon className={`h-4 w-4 ${item.color}`} />
                 <span className="text-sm hud-text text-muted-foreground">{item.label}</span>
               </div>
-              <div className={`text-xl font-bold hud-text ${item.color}`}>
-                {item.value}
-              </div>
+              <div className={`text-xl font-bold hud-text ${item.color}`}>{item.value}</div>
             </div>
           );
         })}

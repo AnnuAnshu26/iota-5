@@ -1,58 +1,82 @@
-import { Satellite, Zap, Shield, AlertTriangle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { useMissionStore } from '@/store/useMissionStore';
+import { useSocket } from '@/hooks/useSocket';
+import { Play, Pause, RotateCcw, Search, AlertTriangle } from 'lucide-react';
 
-export const MissionHeader = () => {
-  const { isActive, score, detections } = useMissionStore();
-  
-  const highRiskCount = detections.filter(d => d.risk === 'HIGH').length;
-  const mediumRiskCount = detections.filter(d => d.risk === 'MEDIUM').length;
-  const lowRiskCount = detections.filter(d => d.risk === 'LOW').length;
+export const MissionControls = () => {
+  const { isActive, setMissionActive, resetMission } = useMissionStore();
+  const { triggerDetection } = useSocket();
+
+  const handleLaunch = () => setMissionActive(!isActive);
+  const handleReset = () => resetMission();
+  const handleManualDetection = () => triggerDetection();
+
+  const controls = [
+    {
+      label: isActive ? 'PAUSE' : 'LAUNCH',
+      action: handleLaunch,
+      icon: isActive ? Pause : Play,
+      variant: isActive ? 'secondary' : 'default',
+      className: isActive ? '' : 'shadow-glow-primary',
+    },
+    {
+      label: 'DETECT',
+      action: handleManualDetection,
+      icon: Search,
+      variant: 'secondary',
+      className: 'shadow-glow-secondary',
+    },
+    {
+      label: 'EMERGENCY',
+      action: () => setMissionActive(false),
+      icon: AlertTriangle,
+      variant: 'destructive',
+      className: 'shadow-glow-danger',
+    },
+    {
+      label: 'RESET',
+      action: handleReset,
+      icon: RotateCcw,
+      variant: 'outline',
+      className: '',
+    },
+  ];
 
   return (
-    <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <Satellite className="h-8 w-8 glow-primary" />
-            <div>
-              <h1 className="text-2xl font-bold hud-text glow-primary">IOTA-5 MISSION CONTROL</h1>
-              <p className="text-sm text-muted-foreground">Orbital Debris Detection & Capture System</p>
-            </div>
-          </div>
+    <Card className="p-4 bg-card/80 backdrop-blur-sm border border-border">
+      {/* Header */}
+      <h3 className="text-lg font-semibold hud-text glow-primary mb-4">
+        MISSION CONTROLS
+      </h3>
 
-          <div className="flex items-center space-x-8">
-            {/* Mission Status */}
-            <div className="flex items-center space-x-2">
-              <div className={`h-3 w-3 rounded-full ${isActive ? 'bg-success animate-pulse-primary' : 'bg-muted'}`} />
-              <span className="hud-text text-sm">
-                {isActive ? 'ACTIVE' : 'STANDBY'}
-              </span>
-            </div>
+      {/* Control Buttons */}
+      <div className="grid grid-cols-2 gap-3">
+        {controls.map((control) => {
+          const Icon = control.icon;
+          return (
+            <Button
+              key={control.label}
+              onClick={control.action}
+              variant={control.variant as any}
+              className={`hud-text flex items-center space-x-2 h-12 ${control.className}`}
+            >
+              <Icon className="h-4 w-4" />
+              <span>{control.label}</span>
+            </Button>
+          );
+        })}
+      </div>
 
-            {/* Score */}
-            <div className="flex items-center space-x-2">
-              <Zap className="h-5 w-5 text-warning" />
-              <span className="hud-text text-lg font-bold glow-accent">{score.toLocaleString()}</span>
-            </div>
-
-            {/* Detection Summary */}
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-1">
-                <AlertTriangle className="h-4 w-4 text-danger" />
-                <span className="text-sm font-bold text-danger">{highRiskCount}</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Shield className="h-4 w-4 text-warning" />
-                <span className="text-sm font-bold text-warning">{mediumRiskCount}</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Shield className="h-4 w-4 text-info" />
-                <span className="text-sm font-bold text-info">{lowRiskCount}</span>
-              </div>
-            </div>
-          </div>
+      {/* Quick Stats */}
+      <div className="mt-4 pt-4 border-t border-border">
+        <div className="flex justify-between items-center text-sm">
+          <span className="text-muted-foreground hud-text">STATUS</span>
+          <span className={`hud-text font-bold ${isActive ? 'glow-accent' : 'text-muted-foreground'}`}>
+            {isActive ? 'OPERATIONAL' : 'STANDBY'}
+          </span>
         </div>
       </div>
-    </header>
+    </Card>
   );
 };

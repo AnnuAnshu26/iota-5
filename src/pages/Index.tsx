@@ -7,9 +7,7 @@ import {
   Trophy, 
   BarChart3,
   ArrowRight,
-  Target,
-  Zap,
-  Shield
+  Target
 } from 'lucide-react';
 
 const Index = () => {
@@ -37,7 +35,7 @@ const Index = () => {
     },
     {
       title: 'Mission Insights',
-      description: 'Advanced analytics dashboard with AI-powered insights',
+      description: 'Advanced analytics dashboard with performance insights',
       icon: BarChart3,
       path: '/insights',
       color: 'text-warning',
@@ -60,7 +58,7 @@ const Index = () => {
           
           <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
             Advanced space mission control platform featuring real-time debris detection, 
-            3D orbital visualization, and AI-powered analytics for space debris management operations.
+            3D orbital visualization, and performance analytics for debris management operations.
           </p>
 
           <div className="flex items-center justify-center space-x-6 mb-16">
@@ -144,7 +142,7 @@ const Index = () => {
                 <span className="hud-text font-semibold">YOLOv8 Detection Model</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Python-based AI model integration ready for real-time debris detection
+                Python-based model integration for real-time debris detection
               </p>
             </Card>
             
@@ -154,7 +152,7 @@ const Index = () => {
                 <span className="hud-text font-semibold">Unity 3D Simulation</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                WebGL deployment ready for interactive training scenarios
+                WebGL deployment for interactive training scenarios
               </p>
             </Card>
             
@@ -174,7 +172,7 @@ const Index = () => {
                 <span className="hud-text font-semibold">Streamlit Analytics</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Advanced data visualization and mission performance insights
+                Data visualization and mission performance insights
               </p>
             </Card>
           </div>

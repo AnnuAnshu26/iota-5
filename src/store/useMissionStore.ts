@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import { Detection, Telemetry, MissionLog, MissionState } from '@/types/mission';
 
 interface MissionStore extends MissionState {
-  // Actions
   setMissionActive: (active: boolean) => void;
   addDetection: (detection: Detection) => void;
   removeDetection: (id: string) => void;
@@ -77,7 +76,7 @@ export const useMissionStore = create<MissionStore>((set, get) => ({
       timestamp: Date.now(),
     };
     set((state) => ({
-      logs: [newLog, ...state.logs].slice(0, 100), // Keep last 100 logs
+      logs: [newLog, ...state.logs].slice(0, 100),
     }));
   },
 

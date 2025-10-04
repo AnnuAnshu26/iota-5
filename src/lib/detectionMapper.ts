@@ -39,32 +39,36 @@ const assessRisk = (confidence: number, size: number): Detection['risk'] => {
 };
 
 // Size estimation from bounding box
-const estimateSize = (bbox: [number, number, number, number], imageWidth: number, imageHeight: number): string => {
+const estimateSize = (
+  bbox: [number, number, number, number],
+  imageWidth: number,
+  imageHeight: number
+): string => {
   const [x1, y1, x2, y2] = bbox;
   const widthPx = x2 - x1;
   const heightPx = y2 - y1;
-  
+
   // Convert pixel dimensions to estimated real-world size (mock calculation)
   const widthM = (widthPx / imageWidth) * 5; // Assume max 5m objects
   const heightM = (heightPx / imageHeight) * 5;
-  
+
   return `${widthM.toFixed(1)}m × ${heightM.toFixed(1)}m`;
 };
 
-// Generate orbital position from detection
+// Generate orbital position for visualization
 const generateOrbitalPosition = (): { x: number; y: number; z: number } => ({
   x: (Math.random() - 0.5) * 1000,
   y: (Math.random() - 0.5) * 1000,
   z: (Math.random() - 0.5) * 1000,
 });
 
-// Map YOLOv8 response to Detection format
+// Map YOLOv8 response to internal Detection format
 export const mapYOLOv8ToDetection = (response: YOLOv8Response): Detection[] => {
   return response.detections.map((det, index) => {
     const size = estimateSize(det.bbox, response.image_width, response.image_height);
     const sizeNum = parseFloat(size.split('m')[0]);
     const risk = assessRisk(det.confidence, sizeNum);
-    
+
     return {
       id: `yolo-${response.timestamp}-${index}`,
       type: det.class_name.replace('_', ' ').toUpperCase(),
@@ -83,11 +87,9 @@ export const mapYOLOv8ToDetection = (response: YOLOv8Response): Detection[] => {
   });
 };
 
-// Mock YOLOv8 API integration
-export const inferModel = {
-  // Mock detection endpoint
+// Mock detection API
+export const detectionService = {
   detect: async (imageData: Blob | string): Promise<Detection[]> => {
-    // In production, this would call your Python YOLOv8 service
     const mockResponse: YOLOv8Response = {
       detections: [
         {
@@ -96,26 +98,24 @@ export const inferModel = {
           confidence: 0.87,
           bbox: [120, 80, 250, 180],
           image_path: '/mock/detection-preview.jpg',
-        }
+        },
       ],
       image_width: 640,
       image_height: 480,
       inference_time_ms: 156,
       timestamp: Date.now(),
     };
-    
+
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 500));
-    
+
     return mapYOLOv8ToDetection(mockResponse);
   },
 
-  // Mock continuous detection stream
   startDetectionStream: (callback: (detections: Detection[]) => void) => {
-    // In production, this would establish WebSocket connection to Python service
     const interval = setInterval(async () => {
-      if (Math.random() < 0.3) { // 30% chance of detection
-        const detections = await inferModel.detect('mock-stream-frame');
+      if (Math.random() < 0.3) { // 30% chance of new detection
+        const detections = await detectionService.detect('mock-stream-frame');
         callback(detections);
       }
     }, 3000);
@@ -124,7 +124,7 @@ export const inferModel = {
   },
 };
 
-// Integration endpoints for Python service
+// Python service configuration for real integration
 export const pythonServiceConfig = {
   baseURL: process.env.PYTHON_SERVICE_URL || 'http://localhost:8000',
   endpoints: {

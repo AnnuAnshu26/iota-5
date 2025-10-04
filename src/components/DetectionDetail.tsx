@@ -1,18 +1,13 @@
-import { 
-  Card 
-} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Detection } from '@/types/mission';
 import { useSocket } from '@/hooks/useSocket';
 
-// Import all 4 debris images
 import Debris1 from '@/assets/debris1.png';
 import Debris2 from '@/assets/debris2.png';
 import Debris3 from '@/assets/debris3.png';
 import Debris4 from '@/assets/debris4.png';
 
-// Array of debris images
 const debrisImages = [Debris1, Debris2, Debris3, Debris4];
 
 interface DetectionDetailProps {
@@ -26,24 +21,24 @@ export const DetectionDetail = ({ detection }: DetectionDetailProps) => {
     triggerCapture(detection.id);
   };
 
-  const riskPercentage = Math.floor(
-    (detection.confidence || 0.5) * 100 + 
-    (detection.risk === 'HIGH' ? 15 : detection.risk === 'MEDIUM' ? 5 : 0)
-  );
+  const riskPercentage =
+    Math.floor(
+      (detection.confidence || 0.5) * 100 +
+      (detection.risk === 'HIGH' ? 15 : detection.risk === 'MEDIUM' ? 5 : 0)
+    );
 
-  // Hash function to map ID to an index
+  // Hash function to map detection ID to an image index
   const hashStringToIndex = (str: string, max: number) => {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
       hash = (hash << 5) - hash + str.charCodeAt(i);
-      hash |= 0; // Convert to 32bit integer
+      hash |= 0;
     }
     return Math.abs(hash) % max;
   };
 
   const imageIndex = hashStringToIndex(detection.id, debrisImages.length);
   const previewDebris = debrisImages[imageIndex];
-  const buttonDebris = debrisImages[imageIndex];
 
   return (
     <div className="bg-gray-900 text-white p-4 rounded-xl shadow-lg space-y-2">
@@ -52,25 +47,25 @@ export const DetectionDetail = ({ detection }: DetectionDetailProps) => {
         <h3 className="text-sm font-bold text-cyan-400">
           DETECTION #{detection.id.slice(-6).toUpperCase()}
         </h3>
-        <Badge className={`text-xs ${
-          detection.risk === 'HIGH' ? 'bg-red-500/20 text-red-400 border-red-500' : 
-          detection.risk === 'MEDIUM' ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500' : 
-          'bg-blue-500/20 text-blue-400 border-blue-500'
-        }`}>
+        <Badge
+          className={`text-xs ${
+            detection.risk === 'HIGH'
+              ? 'bg-red-500/20 text-red-400 border-red-500'
+              : detection.risk === 'MEDIUM'
+              ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500'
+              : 'bg-blue-500/20 text-blue-400 border-blue-500'
+          }`}
+        >
           {detection.risk}
         </Badge>
       </div>
 
-      {/* Debris Preview Image */}
+      {/* Debris Preview */}
       <div className="border border-cyan-400 p-2 rounded-lg flex justify-center bg-gray-800/50">
-        <img 
-          src={previewDebris} 
-          alt="debris" 
-          className="w-32 h-32 object-contain"
-        />
+        <img src={previewDebris} alt="debris" className="w-32 h-32 object-contain" />
       </div>
 
-      {/* Detection Details Grid */}
+      {/* Detection Info */}
       <div className="grid grid-cols-2 gap-2 text-sm">
         <p><span className="text-gray-400">Object:</span> {detection.type}</p>
         <p><span className="text-gray-400">Confidence:</span> {(detection.confidence * 100).toFixed(0)}%</p>
@@ -80,40 +75,34 @@ export const DetectionDetail = ({ detection }: DetectionDetailProps) => {
         <p><span className="text-gray-400">Risk:</span> {riskPercentage}%</p>
       </div>
 
-      {/* Risk Progress Bar */}
+      {/* Risk Progress */}
       <div className="w-full bg-gray-700 h-2 rounded">
-        <div 
+        <div
           className={`h-2 rounded transition-all duration-300 ${
-            riskPercentage > 70 ? "bg-red-500" : 
-            riskPercentage > 40 ? "bg-yellow-400" : 
-            "bg-blue-400"
-          }`} 
-          style={{width: `${riskPercentage}%`}}
-        ></div>
+            riskPercentage > 70
+              ? 'bg-red-500'
+              : riskPercentage > 40
+              ? 'bg-yellow-400'
+              : 'bg-blue-400'
+          }`}
+          style={{ width: `${riskPercentage}%` }}
+        />
       </div>
 
       {/* Orbital Parameters */}
       <div className="grid grid-cols-3 gap-2 text-xs text-gray-400 pt-2 border-t border-gray-700">
-        <div>ALT: {detection.altitude}km</div>
-        <div>VEL: {detection.velocity.toFixed(1)}km/s</div>
+        <div>ALT: {detection.altitude} km</div>
+        <div>VEL: {detection.velocity.toFixed(1)} km/s</div>
         <div>INC: {detection.inclination.toFixed(1)}°</div>
       </div>
 
-      {/* Actions */}
+      {/* Action Buttons */}
       <div className="flex space-x-2 pt-2">
-        <Button 
-          onClick={handleCapture}
-          size="sm"
-          className="flex-1 bg-cyan-600 hover:bg-cyan-700 text-white"
-        >
-          <img src={buttonDebris} alt="capture debris" className="h-4 w-4 mr-2" />
+        <Button onClick={handleCapture} size="sm" className="flex-1 bg-cyan-600 hover:bg-cyan-700 text-white">
+          <img src={previewDebris} alt="capture debris" className="h-4 w-4 mr-2" />
           CAPTURE
         </Button>
-        <Button 
-          variant="outline"
-          size="sm"
-          className="text-gray-300 border-gray-600 hover:bg-gray-800"
-        >
+        <Button variant="outline" size="sm" className="text-gray-300 border-gray-600 hover:bg-gray-800">
           ANALYZE
         </Button>
       </div>

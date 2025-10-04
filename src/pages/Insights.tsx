@@ -22,7 +22,7 @@ const Insights = () => {
               MISSION INSIGHTS
             </h1>
             <p className="text-muted-foreground">
-              Advanced Analytics & Performance Dashboard
+              Analytics & Performance Dashboard
             </p>
           </div>
           <Badge className="hud-text bg-secondary/20 text-secondary border-secondary">
@@ -31,14 +31,14 @@ const Insights = () => {
         </div>
 
         <div className="grid grid-cols-12 gap-6">
-          {/* Streamlit Dashboard Embed */}
+          {/* Main Dashboard */}
           <div className="col-span-9">
             <Card className="p-6 bg-card/80 backdrop-blur-sm border-border shadow-glow-primary">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-2">
                   <BarChart3 className="h-6 w-6 glow-primary" />
                   <h2 className="text-xl font-semibold hud-text glow-primary">
-                    STREAMLIT DASHBOARD
+                    DASHBOARD PREVIEW
                   </h2>
                 </div>
                 <Button variant="outline" className="hud-text">
@@ -50,9 +50,9 @@ const Insights = () => {
               <div className="aspect-video bg-muted/30 rounded border border-border flex items-center justify-center">
                 <div className="text-center">
                   <Activity className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-                  <h3 className="text-xl font-semibold hud-text mb-2">Streamlit Integration</h3>
+                  <h3 className="text-xl font-semibold hud-text mb-2">Integration Preview</h3>
                   <p className="text-muted-foreground mb-4 max-w-md">
-                    Advanced analytics dashboard will be embedded here using iframe or direct integration
+                    Analytics dashboard will be embedded here via iframe or direct integration
                   </p>
                   <div className="flex items-center justify-center space-x-4">
                     <Button variant="secondary" className="hud-text">
@@ -67,7 +67,7 @@ const Insights = () => {
                 </div>
               </div>
 
-              {/* Mock Analytics Preview */}
+              {/* Metrics Preview */}
               <div className="mt-6 grid grid-cols-3 gap-4">
                 <div className="p-4 bg-muted/30 rounded border border-border">
                   <div className="flex items-center space-x-2 mb-2">
@@ -99,12 +99,12 @@ const Insights = () => {
             </Card>
           </div>
 
-          {/* Control Panel & Integration Info */}
+          {/* Sidebar Controls */}
           <div className="col-span-3 space-y-6">
             {/* Analytics Controls */}
             <Card className="p-4 bg-card/80 backdrop-blur-sm border-border">
               <h3 className="text-lg font-semibold hud-text glow-primary mb-4">
-                ANALYTICS CONTROLS
+                CONTROLS
               </h3>
               
               <div className="space-y-3">
@@ -140,10 +140,10 @@ const Insights = () => {
               </div>
             </Card>
 
-            {/* Streamlit Integration */}
+            {/* Integration Info */}
             <Card className="p-4 bg-card/80 backdrop-blur-sm border-border">
               <h3 className="text-lg font-semibold hud-text text-secondary mb-4">
-                STREAMLIT INTEGRATION
+                INTEGRATION STATUS
               </h3>
               
               <div className="space-y-3 text-sm">
@@ -157,7 +157,7 @@ const Insights = () => {
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="h-2 w-2 bg-success rounded-full"></div>
-                  <span className="text-muted-foreground">Data Pipeline</span>
+                  <span className="text-muted-foreground">Data Pipeline Connected</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="h-2 w-2 bg-warning rounded-full"></div>
@@ -167,7 +167,7 @@ const Insights = () => {
 
               <div className="mt-4 pt-4 border-t border-border">
                 <p className="text-xs text-muted-foreground">
-                  Deploy Streamlit dashboard and embed using iframe or component integration.
+                  Embed the dashboard via iframe or component integration once deployed.
                 </p>
               </div>
             </Card>

@@ -7,29 +7,34 @@ export const CollisionRiskMonitor = () => {
   const { detections } = useMissionStore();
 
   // Calculate highest risk
-  const highestRisk = detections.length > 0 
-    ? Math.max(...detections.map(d => {
-        const baseRisk = d.risk === 'HIGH' ? 85 : d.risk === 'MEDIUM' ? 55 : 25;
-        return baseRisk + Math.floor(Math.random() * 15);
-      }))
+  const highestRisk = detections.length
+    ? Math.max(
+        ...detections.map(d => {
+          const baseRisk = d.risk === 'HIGH' ? 85 : d.risk === 'MEDIUM' ? 55 : 25;
+          return baseRisk + Math.floor(Math.random() * 15);
+        })
+      )
     : 0;
 
   const getRiskLevel = (risk: number) => {
-    if (risk >= 70) return { level: 'HIGH', color: 'text-danger', bgColor: 'bg-danger' };
-    if (risk >= 40) return { level: 'MEDIUM', color: 'text-warning', bgColor: 'bg-warning' };
-    return { level: 'LOW', color: 'text-info', bgColor: 'bg-info' };
+    if (risk >= 70) return { level: 'HIGH', color: 'text-danger', bg: 'bg-danger', border: 'border-danger' };
+    if (risk >= 40) return { level: 'MEDIUM', color: 'text-warning', bg: 'bg-warning', border: 'border-warning' };
+    return { level: 'LOW', color: 'text-info', bg: 'bg-info', border: 'border-info' };
   };
 
   const riskInfo = getRiskLevel(highestRisk);
 
   return (
     <Card className="p-4 bg-card/80 backdrop-blur-sm border border-border">
+      {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold hud-text flex items-center">
           <AlertTriangle className="h-5 w-5 mr-2 text-warning" />
           COLLISION RISK MONITOR
         </h3>
-        <div className={`px-2 py-1 rounded text-xs font-bold hud-text ${riskInfo.color} bg-${riskInfo.level === 'HIGH' ? 'danger' : riskInfo.level === 'MEDIUM' ? 'warning' : 'info'}/20 border border-${riskInfo.level === 'HIGH' ? 'danger' : riskInfo.level === 'MEDIUM' ? 'warning' : 'info'}`}>
+        <div
+          className={`px-2 py-1 rounded text-xs font-bold hud-text ${riskInfo.color} ${riskInfo.bg}/20 border ${riskInfo.border}`}
+        >
           {riskInfo.level}
         </div>
       </div>
@@ -41,14 +46,9 @@ export const CollisionRiskMonitor = () => {
             <span>Current Risk Level</span>
             <span>{highestRisk}%</span>
           </div>
-          <Progress 
-            value={highestRisk} 
-            className="h-3"
-          />
+          <Progress value={highestRisk} className="h-3" />
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className={`text-xs font-bold ${riskInfo.color}`}>
-              {highestRisk}%
-            </div>
+            <div className={`text-xs font-bold ${riskInfo.color}`}>{highestRisk}%</div>
           </div>
         </div>
 
@@ -83,12 +83,12 @@ export const CollisionRiskMonitor = () => {
           </div>
         </div>
 
-        {/* Status */}
+        {/* System Status */}
         <div className="pt-4 border-t border-border">
           <div className="flex items-center justify-between text-sm">
             <span className="hud-text text-muted-foreground">SYSTEM STATUS</span>
-            <span className={`font-bold ${detections.length > 0 ? 'text-warning' : 'text-success'}`}>
-              {detections.length > 0 ? 'MONITORING THREATS' : 'ALL CLEAR'}
+            <span className={`font-bold ${detections.length ? 'text-warning' : 'text-success'}`}>
+              {detections.length ? 'MONITORING THREATS' : 'ALL CLEAR'}
             </span>
           </div>
         </div>

@@ -12,47 +12,29 @@ export const Navigation = () => {
   const location = useLocation();
 
   const navItems = [
-    {
-      path: '/',
-      label: 'HOME',
-      icon: Home,
-    },
-    {
-      path: '/cockpit',
-      label: 'COCKPIT',
-      icon: Satellite,
-    },
-    {
-      path: '/simulation',
-      label: 'SIMULATION',
-      icon: Gamepad2,
-    },
-    {
-      path: '/leaderboard',
-      label: 'LEADERBOARD',
-      icon: Trophy,
-    },
-    {
-      path: '/insights',
-      label: 'INSIGHTS',
-      icon: BarChart3,
-    },
+    { path: '/', label: 'HOME', icon: Home },
+    { path: '/cockpit', label: 'COCKPIT', icon: Satellite },
+    { path: '/simulation', label: 'SIMULATION', icon: Gamepad2 },
+    { path: '/leaderboard', label: 'LEADERBOARD', icon: Trophy },
+    { path: '/insights', label: 'INSIGHTS', icon: BarChart3 },
   ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
+          {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <Satellite className="h-8 w-8 glow-primary" />
             <span className="text-xl font-bold hud-text glow-primary">IOTA-5</span>
           </Link>
-          
+
+          {/* Navigation Items */}
           <div className="flex items-center space-x-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
-              
+
               return (
                 <Button
                   key={item.path}

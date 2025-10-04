@@ -1,5 +1,5 @@
-// Firebase Integration - Ready for Firebase SDK
-// This file provides mock functions and interfaces for Firebase integration
+// Firebase Integration - Mock & Ready for Firebase SDK
+// Provides mock functions for testing and placeholders for real Firebase integration
 
 export interface FirebaseUser {
   uid: string;
@@ -17,11 +17,10 @@ export interface LeaderboardEntry {
   timestamp: number;
 }
 
-// Mock Firebase functions - replace with actual Firebase SDK calls
+// Mock Firebase functions (for offline testing or development)
 export const mockFirebase = {
   // Authentication
   signIn: async (email: string, password: string): Promise<FirebaseUser> => {
-    // Mock sign in - replace with firebase.auth().signInWithEmailAndPassword()
     return {
       uid: 'mock-uid',
       email,
@@ -30,18 +29,15 @@ export const mockFirebase = {
   },
 
   signOut: async (): Promise<void> => {
-    // Mock sign out - replace with firebase.auth().signOut()
-    console.log('User signed out');
+    console.log('User signed out (mock)');
   },
 
   // Leaderboard
   submitScore: async (score: number, captures: number, accuracy: number, avgTime: string): Promise<void> => {
-    // Mock score submission - replace with Firestore write
-    console.log('Score submitted:', { score, captures, accuracy, avgTime });
+    console.log('Score submitted (mock):', { score, captures, accuracy, avgTime });
   },
 
   getLeaderboard: async (): Promise<LeaderboardEntry[]> => {
-    // Mock leaderboard fetch - replace with Firestore query
     return [
       {
         uid: '1',
@@ -52,23 +48,31 @@ export const mockFirebase = {
         avgTime: '02:15',
         timestamp: Date.now(),
       },
-      // ... more mock entries
+      {
+        uid: '2',
+        displayName: 'Pilot Nova',
+        score: 14230,
+        captures: 38,
+        accuracy: 89,
+        avgTime: '02:45',
+        timestamp: Date.now(),
+      },
+      // ...additional mock entries
     ];
   },
 };
 
 // Firebase configuration placeholder
 export const firebaseConfig = {
-  // Add your Firebase config here
   apiKey: "your-api-key",
   authDomain: "your-project.firebaseapp.com",
   projectId: "your-project-id",
   storageBucket: "your-project.appspot.com",
   messagingSenderId: "123456789",
-  appId: "your-app-id"
+  appId: "your-app-id",
 };
 
-// TODO: Initialize Firebase
+// ------------------- Uncomment & Configure for Real Firebase -------------------
 // import { initializeApp } from 'firebase/app';
 // import { getAuth } from 'firebase/auth';
 // import { getFirestore } from 'firebase/firestore';

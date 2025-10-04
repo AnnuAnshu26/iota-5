@@ -2,31 +2,15 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useMissionStore } from '@/store/useMissionStore';
 import { useSocket } from '@/hooks/useSocket';
-import { 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Search, 
-  Crosshair, 
-  AlertTriangle,
-  Zap 
-} from 'lucide-react';
+import { Play, Pause, RotateCcw, Search, AlertTriangle } from 'lucide-react';
 
 export const MissionControls = () => {
   const { isActive, setMissionActive, resetMission } = useMissionStore();
   const { triggerDetection } = useSocket();
 
-  const handleLaunch = () => {
-    setMissionActive(!isActive);
-  };
-
-  const handleReset = () => {
-    resetMission();
-  };
-
-  const handleManualDetection = () => {
-    triggerDetection();
-  };
+  const handleLaunch = () => setMissionActive(!isActive);
+  const handleReset = () => resetMission();
+  const handleManualDetection = () => triggerDetection();
 
   const controls = [
     {
@@ -60,11 +44,13 @@ export const MissionControls = () => {
   ];
 
   return (
-    <Card className="p-4 bg-card/80 backdrop-blur-sm border-border">
+    <Card className="p-4 bg-card/80 backdrop-blur-sm border border-border">
+      {/* Header */}
       <h3 className="text-lg font-semibold hud-text glow-primary mb-4">
         MISSION CONTROLS
       </h3>
-      
+
+      {/* Control Buttons */}
       <div className="grid grid-cols-2 gap-3">
         {controls.map((control) => {
           const Icon = control.icon;

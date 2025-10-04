@@ -10,9 +10,12 @@ export const DetectionLogsTable = () => {
 
   const getRiskColor = (risk: Detection['risk']) => {
     switch (risk) {
-      case 'HIGH': return 'text-danger bg-danger/20 border-danger';
-      case 'MEDIUM': return 'text-warning bg-warning/20 border-warning';
-      case 'LOW': return 'text-info bg-info/20 border-info';
+      case 'HIGH':
+        return 'text-danger bg-danger/20 border-danger';
+      case 'MEDIUM':
+        return 'text-warning bg-warning/20 border-warning';
+      case 'LOW':
+        return 'text-info bg-info/20 border-info';
     }
   };
 
@@ -27,6 +30,7 @@ export const DetectionLogsTable = () => {
 
   return (
     <Card className="p-4 bg-card/80 backdrop-blur-sm border border-border">
+      {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold hud-text flex items-center">
           <Package className="h-5 w-5 mr-2 text-primary" />
@@ -47,16 +51,17 @@ export const DetectionLogsTable = () => {
         ) : (
           <div className="space-y-2">
             {detections.map((detection) => (
-              <div 
+              <div
                 key={detection.id}
                 className={`p-3 rounded border transition-all duration-300 ${
-                  detection.risk === 'HIGH' 
-                    ? 'border-danger/50 bg-danger/5' 
+                  detection.risk === 'HIGH'
+                    ? 'border-danger/50 bg-danger/5'
                     : detection.risk === 'MEDIUM'
                     ? 'border-warning/50 bg-warning/5'
                     : 'border-info/50 bg-info/5'
                 }`}
               >
+                {/* Detection Header */}
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center space-x-2">
                     <span className="text-sm font-mono font-bold text-foreground">
@@ -72,6 +77,7 @@ export const DetectionLogsTable = () => {
                   </div>
                 </div>
 
+                {/* Detection Details */}
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div>
                     <span className="text-muted-foreground hud-text">TYPE:</span>
@@ -91,6 +97,7 @@ export const DetectionLogsTable = () => {
                   </div>
                 </div>
 
+                {/* Confidence & Risk */}
                 <div className="mt-2 pt-2 border-t border-border/50">
                   <div className="flex items-center justify-between">
                     <div className="text-xs">

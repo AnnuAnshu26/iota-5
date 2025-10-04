@@ -12,53 +12,12 @@ import {
 } from 'lucide-react';
 
 const Leaderboard = () => {
-  // Mock leaderboard data
   const mockLeaderboard = [
-    {
-      rank: 1,
-      name: "Commander Steel",
-      score: 15750,
-      captures: 42,
-      accuracy: 94,
-      avgTime: "02:15",
-      badge: "Elite",
-    },
-    {
-      rank: 2,
-      name: "Captain Nova",
-      score: 14200,
-      captures: 38,
-      accuracy: 89,
-      avgTime: "02:32",
-      badge: "Expert",
-    },
-    {
-      rank: 3,
-      name: "Lt. Phoenix",
-      score: 13850,
-      captures: 35,
-      accuracy: 91,
-      avgTime: "02:28",
-      badge: "Expert",
-    },
-    {
-      rank: 4,
-      name: "Pilot Vega",
-      score: 12900,
-      captures: 33,
-      accuracy: 87,
-      avgTime: "02:45",
-      badge: "Advanced",
-    },
-    {
-      rank: 5,
-      name: "Cadet Orion",
-      score: 11500,
-      captures: 29,
-      accuracy: 83,
-      avgTime: "03:01",
-      badge: "Advanced",
-    },
+    { rank: 1, name: "Commander Steel", score: 15750, captures: 42, accuracy: 94, avgTime: "02:15", badge: "Elite" },
+    { rank: 2, name: "Captain Nova", score: 14200, captures: 38, accuracy: 89, avgTime: "02:32", badge: "Expert" },
+    { rank: 3, name: "Lt. Phoenix", score: 13850, captures: 35, accuracy: 91, avgTime: "02:28", badge: "Expert" },
+    { rank: 4, name: "Pilot Vega", score: 12900, captures: 33, accuracy: 87, avgTime: "02:45", badge: "Advanced" },
+    { rank: 5, name: "Cadet Orion", score: 11500, captures: 29, accuracy: 83, avgTime: "03:01", badge: "Advanced" },
   ];
 
   const getRankIcon = (rank: number) => {
@@ -120,9 +79,7 @@ const Leaderboard = () => {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-4">
-                        <div className="flex-shrink-0">
-                          {getRankIcon(pilot.rank)}
-                        </div>
+                        {getRankIcon(pilot.rank)}
                         <Avatar className="h-12 w-12">
                           <div className="w-full h-full bg-gradient-primary rounded-full flex items-center justify-center">
                             <span className="text-lg font-bold text-primary-foreground">
@@ -242,7 +199,7 @@ const Leaderboard = () => {
               </div>
             </Card>
 
-            {/* Your Stats Placeholder */}
+            {/* User Performance */}
             <Card className="p-4 bg-card/80 backdrop-blur-sm border-border">
               <h3 className="text-lg font-semibold hud-text glow-accent mb-4">
                 YOUR PERFORMANCE
